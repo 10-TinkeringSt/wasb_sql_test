@@ -1,4 +1,20 @@
+Went through the tasks in order. A few calls I had to make where the brief was ambiguous, noting them here so it's clear it wasn't accidental:
 
+Left the exployee_id typo in the brief as employee_id — matches the CSV header and every other reference
+
+Loaded all 7 receipt files as-is, including the Mexico flight one
+
+Supplier IDs assigned alphabetically as instructed — Catering Plus comes out as 1, which happens to match the worked example format in the README.
+
+Invoice due dates: the brief gives relative dates ("3 months from now") with no fixed reference point, so I computed them by hand off today's date and hardcoded them. Flagged as a known limitation in the tests — if this gets re-run on a different day the dates won't recompute, since they're not derived from CURRENT_DATE in SQL. Didn't fix it given time.
+
+Payment plan query was the trickiest one — did the amortization with a recursive month sequence per invoice, combined into one payment per supplier per month, remainder absorbed into the last payment. Checked by hand against a couple of suppliers and it settles to exactly 0.00 on the last payment for all 5.
+
+Also added a pytest suite in tests/ — one file roughly per task, running against a live Trino container rather than mocking anything (docker exec ... trino --execute). 14 tests, all currently passing. 
+
+Used AI assistance to move faster on this given the time box — happy to talk through any part of the logic.
+
+-----
 I... I don't feel so good.
 
 I barely remember anything. Did Ian dance on the table with a carrot in his mouth? Was Alex singing karaoke with Santa 
